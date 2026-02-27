@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>OneSheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Library Panel -->
+  <aside id="library-panel" class="library-panel" aria-hidden="true">
+    <div class="library-header">
+      <h2>Song Library</h2>
+      <button id="library-close" class="btn-icon" aria-label="Close library">&times;</button>
+    </div>
+    <input type="search" id="library-search" class="library-search" placeholder="Search by title or BPM...">
+    <ul id="library-list" class="library-list"></ul>
+    <div class="library-actions">
+      <button id="new-song-btn" class="btn btn-primary">+ New Song</button>
+      <button id="import-btn" class="btn btn-secondary">Import File</button>
+      <input type="file" id="import-file" accept=".txt,.json,.onesheet" hidden>
+    </div>
+  </aside>
+  <div id="library-overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <button id="library-toggle" class="btn-icon" aria-label="Open song library">&#9776;</button>
+      <h1 class="app-title">OneSheet</h1>
+      <div class="header-actions">
+        <label class="hints-toggle" title="Show in-key chord names">
+          <input type="checkbox" id="hints-toggle"> Hints
+        </label>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        <button id="settings-btn" class="btn-icon" aria-label="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <!-- Metadata Bar -->
+    <section class="metadata-bar">
+      <div class="meta-row meta-row--title">
+        <input type="text" id="meta-title" class="meta-title-input" placeholder="Untitled">
+        <span class="meta-author-wrap">
+          <input type="text" id="meta-arranger" class="meta-author-input" placeholder="Author">
+        </span>
+      </div>
+      <div class="meta-row">
+        <label class="meta-field meta-field--bpm">
+          <span class="meta-label">BPM</span>
+          <input type="number" id="meta-bpm" min="20" max="400" value="120">
+        </label>
+        <label class="meta-field meta-field--key">
+          <span class="meta-label">Key</span>
+          <select id="meta-key"></select>
+        </label>
+        <label class="meta-field meta-field--time">
+          <span class="meta-label">Time</span>
+          <select id="meta-time">
+            <option value="4/4" selected>4/4</option>
+            <option value="3/4">3/4</option>
+            <option value="2/4">2/4</option>
+            <option value="5/4">5/4</option>
+            <option value="6/8">6/8</option>
+            <option value="7/8">7/8</option>
+          </select>
+        </label>
+        <label class="meta-field meta-field--mpl">
+          <span class="meta-label">Measures/Line</span>
+          <div class="slider-group">
+            <input type="range" id="meta-mpl" min="1" max="8" value="4">
+            <span id="meta-mpl-value" class="slider-value">4</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Chart Area -->
+    <section id="chart-area" class="chart-area">
+      <div id="chart-grid" class="chart-grid"></div>
+      <button id="add-measures-btn" class="btn btn-add-measures">+ Add Measures</button>
+    </section>
+
+    <!-- Bottom Toolbar -->
+    <footer id="toolbar" class="toolbar">
+      <div class="toolbar-row toolbar-qualities" id="toolbar-qualities"></div>
+      <div class="toolbar-row toolbar-alterations" id="toolbar-alterations"></div>
+      <div class="toolbar-row toolbar-actions" id="toolbar-actions"></div>
+    </footer>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-group">
+          <h3>Export / Import</h3>
+          <button id="export-text-btn" class="btn btn-secondary">Export as Text</button>
+          <button id="export-json-btn" class="btn btn-secondary">Export as JSON</button>
+        </div>
+        <div class="settings-group">
+          <h3>Song Actions</h3>
+          <button id="duplicate-song-btn" class="btn btn-secondary">Duplicate Song</button>
+          <button id="delete-song-btn" class="btn btn-danger">Delete Song</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-content--small">
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="confirm-ok" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/data.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/toolbar.js"></script>
+  <script src="js/fileio.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
